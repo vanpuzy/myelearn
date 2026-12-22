@@ -1,0 +1,18 @@
+{
+  "name": "mylearn",
+  "private": true,
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n db,server,client -c gray,blue,magenta \"npm run db:start -w server\" \"npm run dev -w server\" \"npm run dev -w client\"",
+    "db:start": "npm run db:start -w server",
+    "db:seed": "npm run db:seed -w server",
+    "build": "npm run build -w client",
+    "start": "npm run start -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

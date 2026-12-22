@@ -1,0 +1,18 @@
+# Chỉ đưa web app (thư mục mylearn/) lên git.
+# Mọi thứ khác ở thư mục gốc bị bỏ qua: capture/, .profile/ (hồ sơ trình duyệt – có thể chứa cookie đăng nhập),
+# site/, capture.mjs, snap.mjs, node_modules/ ...
+/*
+!/.gitignore
+!/README.md
+!/mylearn/
+
+# Phòng hờ bên trong mylearn (mylearn/.gitignore cũng đã có)
+node_modules/
+dist/
+.pgdata/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db

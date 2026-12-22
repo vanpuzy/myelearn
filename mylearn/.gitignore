@@ -1,0 +1,6 @@
+node_modules/
+client/dist/
+server/.pgdata/
+server/data/
+.env
+*.log

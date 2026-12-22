@@ -1,0 +1,36 @@
+# Ví dụ chạy production-like: PostgreSQL + 3 instance API + Nginx cân bằng tải.
+#   docker compose up -d --build
+#   docker compose exec api node server/src/seed/index.js --reset --force   # (tuỳ chọn) dữ liệu mẫu
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: mylearn
+      POSTGRES_PASSWORD: mylearn
+      POSTGRES_DB: mylearn
+    command: ["postgres", "-c", "max_connections=200"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mylearn"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgres://mylearn:mylearn@db:5432/mylearn
+      JWT_SECRET: change-me-to-a-long-random-string
+      PG_POOL_MAX: 20
+    depends_on:
+      db: { condition: service_healthy }
+    deploy:
+      replicas: 3
+
+  nginx:
+    image: nginx:alpine
+    ports: ["8080:80"]
+    volumes: [./nginx.conf:/etc/nginx/conf.d/default.conf:ro]
+    depends_on: [api]
+
+volumes:
+  pgdata:

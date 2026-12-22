@@ -1,0 +1,25 @@
+{
+  "name": "mylearn-server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "db:start": "node scripts/dev-db.js",
+    "dev": "node --env-file-if-exists=.env --watch src/index.js",
+    "start": "node --env-file-if-exists=.env src/index.js",
+    "db:migrate": "node --env-file-if-exists=.env src/migrate.js",
+    "db:seed": "node --env-file-if-exists=.env src/seed/index.js --reset"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "compression": "^1.7.5",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "embedded-postgres": "^17.2.0-beta.15"
+  }
+}
